@@ -1,0 +1,368 @@
+@use "abstract/index" as *;
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+  /* BASE — Mobile first (< 480px)*/
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    min-height: 100%;
+    background-image: url("../img/background.jpeg");
+    background-size: cover;
+    background-position: center;
+
+    @include bp("md") {
+        background-attachment: fixed;
+    }
+}
+/* Header */
+header {
+    @include flex(row, center, center, 12px);
+    padding: 1rem;
+
+    .logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .title {
+        font-size: size("lg");
+        color: color("primary");
+        font-weight: 600;
+    }
+}
+
+.about {
+    @include flex(row, center, center,0);
+    padding: 0 1rem;
+
+    .descriptions {
+        background-color: color('secondary');
+        border-radius: radius("md");
+        padding: 1rem;
+        max-width: 800px;  
+        width: 100%;
+        text-align: center;
+        font-size: size("md");
+        line-height: 1.7;
+        color: color("primary");
+    }
+}
+
+/* Rubans */
+.css-ribbon {
+    position: relative;
+    z-index: 1;
+    padding: 0.5em 1em;
+
+    .bsribbon {
+        @include ruban("md", "bleu"); // taille réduite sur mobile
+        width: 90%;                   // plus large sur petit écran
+
+        .ribbon-content:before,
+        .ribbon-content:after {
+            @include ruban-content("md", "light-blue");
+        }
+
+        .ribbon-content:before {
+            @include ruban-content-cote($direction: left);
+        }
+
+        .ribbon-content:after {
+            @include ruban-content-cote($direction: right);
+        }
+    }
+
+    .bsribbon:before,
+    .bsribbon:after {
+        @include ruban-avant("md", "light-blue");
+    }
+
+    .bsribbon:before {
+        @include ruban-avant-cote($direction: left);
+    }
+
+    .bsribbon:after {
+        @include ruban-avant-cote($direction: right);
+    }
+}
+
+/* Grille — 1 colonne sur mobile */
+.center {
+    @include flex(column, center, center);
+
+    padding: 0 1rem;
+
+    .grid-team {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: size("lg");
+        width: 100%;
+        max-width: 1800px;
+        margin: 1.5rem 0;
+        overflow: visible;
+
+        > .card-wrap {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+
+        .card-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+
+            .card {
+                @include card("card-color", "md");
+                border-radius: radius("md");
+
+                .avatar {
+                    @include flex(row, center, center);
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    background-color: var(--card-color-alt);
+                    flex-shrink: 0;
+                    overflow: hidden;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+
+                    &__initial {
+                        font-size: size("md");
+                        font-weight: 600;
+                        color: color("primary");
+                        text-transform: uppercase;
+                    }
+                }
+
+                &__info {
+                    @include flex(column, center, center, 4px);
+                    flex: 1;
+                }
+
+                &__name {
+                    font-size: size("md");
+                    font-weight: 500;
+                    color: color("primary");
+                }
+
+                &__divider {
+                    width: 100%;
+                    height: 2px;
+                    background: linear-gradient(to right, color("light-blue"), color("bleu"));
+                    border-radius: radius("lg");
+                }
+
+                &__role {
+                    font-size: size("sm");
+                    color: color("primary");
+                }
+            }
+
+            .info {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+
+                .info-inner {
+                    width: 100%;
+                    height: 28px;
+                    background-color: var(--card-color);
+                    clip-path: polygon(60% 0, 95% 0, 45% 100%, 4% 100%);
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+                    border-radius: radius("md");
+                }
+            }
+
+            .description {
+                background-color: var(--card-color);
+                border-radius: radius("md");
+                padding: 0 1rem;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+                position: relative;
+                z-index: 1;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease, padding 0.4s ease;
+
+                p {
+                    font-size: size("sm");
+                    color: color("primary");
+                    text-align: center;
+                }
+            }
+
+            &:hover .card,
+            &.active .card {
+                @include card-hover();
+            }
+
+            &:hover .info,
+            &.active .info {
+                max-height: 28px;
+            }
+
+            &:hover .description,
+            &.active .description {
+                max-height: 200px;
+                padding: 1rem;
+            }
+        }
+    }
+}
+/* Alpine mascotte */
+.alpine {
+    display: block;
+    order: 2;
+    position: relative;
+
+    width: 100%;
+    max-width: 400px;
+    flex-shrink: 0;
+    margin: 1.5rem 0;
+    border-radius: radius("md");
+    overflow: hidden;
+    cursor: pointer;
+ 
+    .mascot {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: radius("md");
+        transition: filter 0.4s ease;
+    }
+ 
+    .alpine__overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        border-radius: radius("md");
+        @include flex(column, center, center, 8px);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        padding: 1rem;
+ 
+        p {
+            color: color("primary");
+            font-size: size("sm");
+            text-align: center;
+            line-height: 1.6;
+        }
+    }
+ 
+    &:hover {
+        .mascot {
+            filter: blur(2px) brightness(0.6);
+        }
+        .alpine__overlay {
+            opacity: 1;
+        }
+    }
+}
+/* Footer */
+footer {
+    @include flex(row, center, center);
+    padding: 1rem;
+    margin-top: 1rem;
+
+    p {
+        font-size: size("sm");
+        color: color("primary");
+        text-align: center;
+    }
+}
+
+
+
+   /*SM — Grand mobile (>= 480px)*/
+@include bp("sm") {
+    .center .grid-team {
+        @include grid-card($columns: 2, $gap: "lg");
+
+        .card {
+            .avatar {
+                width: 55px;
+                height: 55px;
+            }
+
+            &__name { font-size: size("smd"); }
+            &__role  { font-size: size("md"); }
+        }
+    }
+}
+
+
+/* MD — Tablette (>= 768px)*/
+@include bp("md") {
+    header {
+        padding: 1.2rem 2rem;
+
+        .logo { width: 44px; height: 44px; }
+        .title { font-size: size("xlg"); }
+    }
+    
+    .css-ribbon .bsribbon {
+        @include ruban("lg", "bleu");
+        width: 70%;
+    }
+
+    .center .grid-team {
+        @include grid-card($columns: 3, $gap: "xlg");
+
+        .card {
+            .avatar { width: 60px; height: 60px; }
+            &__name  { font-size: size("lg"); }
+            &__role  { font-size: size("smd"); }
+        }
+    }
+}
+
+
+/* LG — Desktop (>= 1024px)*/
+@include bp("lg") {
+    .css-ribbon .bsribbon {
+        width: 60%;
+    }
+
+    .center {
+        flex-direction: row;
+    }
+
+    .alpine {
+        order: 0;
+        width: 400px;
+        margin: 1.5rem 0 1.5rem 1rem;
+    }
+
+    .center .grid-team {
+        @include grid-card($columns: 5, $gap: "xlg");
+
+    }
+}
+
+
+/*XL — Grand desktop (>= 1200px)*/
+@include bp("xl") {
+    .center .grid-team {
+        gap: size("xlg");
+    }
+}

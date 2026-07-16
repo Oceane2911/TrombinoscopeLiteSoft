@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Tristan",
+    "role": "Designer UX/UI",
+    "description": "Tristan s'occupe des maquettes, de l'expérience utilisateur et de la bonne navigation pour le client. Doté d'un véritable œil de designer, il sait traduire les besoins métier en interfaces claires et intuitives."
+  },
+  {
+    "name": "Olivier",
+    "role": "Formateur et développeur",
+    "description": "Olivier s'occupe de la formation interne et externe. Il crée des supports de formation pour les clients, notamment sur Excel, mais aussi pour l'équipe LiteSoft sur de nouveaux langages informatiques. Il participe également au développement de logiciels comme Tiply. Pédagogue et polyvalent, il aime transmettre ses connaissances."
+  },
+  {
+    "name": "Maud",
+    "role": "Chef de projet & développeuse",
+    "description": "Chef de projet spécialisée dans la création de sites WordPress, elle aide ses clients à réaliser leurs projets. Elle travaille aussi sur Looty, un outil de gestion créé par LiteSoft, et fait le lien entre les clients et les développeurs. Organisée et à l'écoute, elle est un véritable pivot entre la technique et le métier."
+  },
+  {
+    "name": "Laure",
+    "role": "Documentaliste & développeuse",
+    "description": "Laure documente les projets et passe derrière les développeurs pour vérifier qu'il n'y a pas d'erreurs. Rigoureuse et minutieuse, elle garantit la qualité et la traçabilité du travail livré."
+  },
+  {
+    "name": "Remy",
+    "role": "Développeur",
+    "description": "Rémy travaille principalement sur Martabaf, une API développée pour l'École des Loisirs, mais intervient aussi sur d'autres projets. Développeur expérimenté, il sait s'adapter à des contextes techniques variés."
+  },
+  {
+    "name": "Ethan",
+    "role": "Développeur",
+    "description": "Ethan travaille lui aussi sur Martabaf, l'API qui gère le portail client de l'École des Loisirs, dans le cadre de son alternance. Motivé et curieux, il monte rapidement en compétences au contact de l'équipe."
+  },
+  {
+    "name": "Mathieu",
+    "role": "Développeur",
+    "description": "Mathieu s'occupe de l'application Tiply avec Olivier et travaille également sur Gecko, un logiciel créé par LiteSoft. À l'aise sur plusieurs stacks, il évolue aussi bien sur le mobile que sur les outils internes."
+  },
+  {
+    "name": "Justine",
+    "role": "Développeuse",
+    "description": "Justine est développeuse en alternance. Elle s'occupe actuellement de la mise à niveau du code et de son nettoyage sur le projet Gecko. Méthodique et appliquée, elle contribue à rendre la base de code plus saine et maintenable."
+  },
+  {
+    "name": "Gaël",
+    "role": "Développeur",
+    "description": "Gaël s'occupe du développement de Looty, un outil de gestion créé par LiteSoft, avec Maud et Julien. Véritable développeur couteau suisse, il sait tout faire et reste une ressource précieuse sur l'ensemble des projets."
+  },
+  {
+    "name": "Dylan",
+    "role": "Développeur",
+    "description": "Dylan travaille avec Rémy et Ethan sur Martabaf, l'API qui gère le portail client de l'École des Loisirs. Joueur d'équipe, il s'intègre facilement aux projets en cours et apporte sa rigueur technique."
+  },
+  {
+    "name": "Aude",
+    "role": "RH, comptabilité & relation client",
+    "description": "Responsable des ressources humaines et de la comptabilité, Aude gère les aspects administratifs et financiers de l'entreprise. Elle s'occupe également de la relation client et fait le lien entre les clients et les développeurs. Polyvalente, elle est un repère pour toute l'équipe."
+  },
+  {
+    "name": "Franck",
+    "role": "Gérant et fondateur",
+    "description": "Gérant et fondateur de LiteSoft, Franck s'occupe de la relation client et des échanges avec les partenaires, notamment Apple pour l'application Tiply. Visionnaire et fédérateur, il porte la stratégie et l'identité de l'entreprise."
+  },
+  {
+    "name": "Mathias",
+    "role": "Admin système et réseaux",
+    "description": "Administrateur système et réseaux expérimenté, Mathias veille à la fiabilité de l'infrastructure et au bon fonctionnement quotidien des outils de l'équipe."
+  },
+  {
+    "name": "Hakim",
+    "role": "Directeur de projet",
+    "description": "Chef de projet, Hakim s'occupe de la relation client et touche à tout au sein de l'équipe. Geek passionné, il apporte une énergie communicative et sait jongler entre les projets avec polyvalence et bonne humeur."
+  },
+  {
+    "name": "Christophe",
+    "role": "Directeur de projet",
+    "description": "Christophe s'occupe de la relation client et fait le lien entre les clients et les développeurs, en particulier sur le projet Gecko. À l'écoute, il sait traduire les besoins métier en demandes claires pour l'équipe technique."
+  },
+  {
+    "name": "Anthony",
+    "role": "Admin système et réseaux",
+    "description": "Administrateur système et réseaux en stage, Anthony se forme au métier en participant à la maintenance et à l'évolution de l'infrastructure de l'entreprise."
+  },
+  {
+    "name": "Julien",
+    "role": "Développeur",
+    "description": "Julien travaille avec Gaël et Maud sur Looty, un outil de gestion créé par LiteSoft. Discret et appliqué, il contribue à faire avancer ce projet stratégique pour l'entreprise."
+  }
+]

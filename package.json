@@ -1,0 +1,19 @@
+{
+  "name": "trombinoscope-litesoft",
+  "version": "1.0.0",
+  "description": "Page statique présentant l'équipe LiteSoft sous forme de cartes interactives.",
+  "private": true,
+  "scripts": {
+    "build": "sass --watch assets/scss:assets/css",
+    "build:prod": "sass assets/scss:assets/css --style=compressed --no-source-map",
+    "serve": "npx http-server -p 8080 -c-1",
+    "start": "npm-run-all --parallel build serve"
+  },
+  "dependencies": {
+    "sass": "^1.99.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "npm-run-all": "^4.1.5"
+  }
+}

@@ -1,0 +1,31 @@
+$sizes:(
+    "xsm": 8px,
+    "sm": 12px,
+    "md": 16px,
+    "smd": 20px,
+    "lg": 24px,
+    "xlg": 32px
+);
+
+$couleurs: (
+    "primary" : #ffffff,
+    "secondary": #000000,
+    "bleu": #6E57FD,
+    "light-blue": #37d6ff,
+    "gray": #D9D9D9,
+    "yellow": #FFCD56
+);
+
+$border-radius:(
+    "sm": 5px,
+    "md": 10px,
+    "lg": 20px
+);
+
+// Breakpoints
+$breakpoints: (
+    "sm":  480px,   
+    "md":  768px,   
+    "lg":  1024px,  
+    "xl":  1200px   
+);

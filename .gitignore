@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build artefacts (CSS généré par Sass)
+assets/css/*.map
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo

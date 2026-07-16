@@ -1,0 +1,428 @@
+@charset "UTF-8";
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* BASE — Mobile first (< 480px)*/
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background-image: url("../img/background.jpeg");
+  background-size: cover;
+  background-position: center;
+}
+@media (min-width: 768px) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
+/* Header */
+header {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem;
+}
+header .logo {
+  width: 36px;
+  height: 36px;
+}
+header .title {
+  font-size: 1.5rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.about {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 0 1rem;
+}
+.about .descriptions {
+  background-color: #000000;
+  border-radius: 10px;
+  padding: 1rem;
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #ffffff;
+}
+
+/* Rubans */
+.css-ribbon {
+  position: relative;
+  z-index: 1;
+  padding: 0.5em 1em;
+}
+.css-ribbon .bsribbon {
+  font-size: 1rem;
+  width: 60%;
+  position: relative;
+  background: #6E57FD;
+  color: #ffffff;
+  text-align: center;
+  padding: 1em 2em;
+  margin: 2em auto 3em;
+  width: 90%;
+}
+.css-ribbon .bsribbon .ribbon-content:before,
+.css-ribbon .bsribbon .ribbon-content:after {
+  content: "";
+  position: absolute;
+  display: block;
+  border-style: solid;
+  border-color: #37d6ff transparent transparent transparent;
+  bottom: -1em;
+}
+.css-ribbon .bsribbon .ribbon-content:before {
+  left: 0;
+  border-width: 1em 0 0 1em;
+}
+.css-ribbon .bsribbon .ribbon-content:after {
+  right: 0;
+  border-width: 1em 1em 0 0;
+}
+.css-ribbon .bsribbon:before,
+.css-ribbon .bsribbon:after {
+  content: "";
+  position: absolute;
+  display: block;
+  bottom: -1em;
+  border: 1.5em solid #37d6ff;
+  z-index: -1;
+}
+.css-ribbon .bsribbon:before {
+  left: -2em;
+  border-right-width: 1.5em;
+  border-left-color: transparent;
+}
+.css-ribbon .bsribbon:after {
+  right: -2em;
+  border-left-width: 1.5em;
+  border-right-color: transparent;
+}
+
+/* Grille — 1 colonne sur mobile */
+.center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 0 1rem;
+}
+.center .grid-team {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1800px;
+  margin: 1.5rem 0;
+  overflow: visible;
+}
+.center .grid-team > .card-wrap {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+.center .grid-team .card-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.center .grid-team .card-wrap .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--card-color);
+  border: 1px solid #000000;
+  border-radius: 10px 10px 0 0;
+  padding: 1.3rem 1rem 1.1rem;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.25s ease;
+  position: relative;
+  z-index: 2;
+  min-height: 8rem;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.center .grid-team .card-wrap .card .avatar {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--card-color-alt);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.center .grid-team .card-wrap .card .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.center .grid-team .card-wrap .card .avatar__initial {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+.center .grid-team .card-wrap .card__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+.center .grid-team .card-wrap .card__name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+.center .grid-team .card-wrap .card__divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, #37d6ff, #6E57FD);
+  border-radius: 20px;
+}
+.center .grid-team .card-wrap .card__role {
+  font-size: 0.75rem;
+  color: #ffffff;
+}
+.center .grid-team .card-wrap .info {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.center .grid-team .card-wrap .info .info-inner {
+  width: 100%;
+  height: 28px;
+  background-color: var(--card-color);
+  clip-path: polygon(60% 0, 95% 0, 45% 100%, 4% 100%);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+.center .grid-team .card-wrap .description {
+  background-color: var(--card-color);
+  border-radius: 10px;
+  padding: 0 1rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 1;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+.center .grid-team .card-wrap .description p {
+  font-size: 0.75rem;
+  color: #ffffff;
+  text-align: center;
+}
+.center .grid-team .card-wrap:hover .card, .center .grid-team .card-wrap.active .card {
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.11);
+}
+.center .grid-team .card-wrap:hover .info, .center .grid-team .card-wrap.active .info {
+  max-height: 28px;
+}
+.center .grid-team .card-wrap:hover .description, .center .grid-team .card-wrap.active .description {
+  max-height: 200px;
+  padding: 1rem;
+}
+
+/* Alpine mascotte */
+.alpine {
+  display: block;
+  order: 2;
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  flex-shrink: 0;
+  margin: 1.5rem 0;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.alpine .mascot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  transition: filter 0.4s ease;
+}
+.alpine .alpine__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 1rem;
+}
+.alpine .alpine__overlay p {
+  color: #ffffff;
+  font-size: 0.75rem;
+  text-align: center;
+  line-height: 1.6;
+}
+.alpine:hover .mascot {
+  filter: blur(2px) brightness(0.6);
+}
+.alpine:hover .alpine__overlay {
+  opacity: 1;
+}
+
+/* Footer */
+footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+footer p {
+  font-size: 0.75rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+/*SM — Grand mobile (>= 480px)*/
+@media (min-width: 480px) {
+  .center .grid-team {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1500px;
+    margin: 2rem;
+  }
+  .center .grid-team > .card-wrap {
+    flex: 0 0 calc((100% - 1 * 1.5rem) / 2);
+    max-width: calc((100% - 1 * 1.5rem) / 2);
+  }
+  .center .grid-team .card .avatar {
+    width: 55px;
+    height: 55px;
+  }
+  .center .grid-team .card__name {
+    font-size: 1.25rem;
+  }
+  .center .grid-team .card__role {
+    font-size: 1rem;
+  }
+}
+/* MD — Tablette (>= 768px)*/
+@media (min-width: 768px) {
+  header {
+    padding: 1.2rem 2rem;
+  }
+  header .logo {
+    width: 44px;
+    height: 44px;
+  }
+  header .title {
+    font-size: 2rem;
+  }
+  .css-ribbon .bsribbon {
+    font-size: 1.5rem;
+    width: 60%;
+    position: relative;
+    background: #6E57FD;
+    color: #ffffff;
+    text-align: center;
+    padding: 1em 2em;
+    margin: 2em auto 3em;
+    width: 70%;
+  }
+  .center .grid-team {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1500px;
+    margin: 2rem;
+  }
+  .center .grid-team > .card-wrap {
+    flex: 0 0 calc((100% - 2 * 2rem) / 3);
+    max-width: calc((100% - 2 * 2rem) / 3);
+  }
+  .center .grid-team .card .avatar {
+    width: 60px;
+    height: 60px;
+  }
+  .center .grid-team .card__name {
+    font-size: 1.5rem;
+  }
+  .center .grid-team .card__role {
+    font-size: 1.25rem;
+  }
+}
+/* LG — Desktop (>= 1024px)*/
+@media (min-width: 1024px) {
+  .css-ribbon .bsribbon {
+    width: 60%;
+  }
+  .center {
+    flex-direction: row;
+  }
+  .alpine {
+    order: 0;
+    width: 400px;
+    margin: 1.5rem 0 1.5rem 1rem;
+  }
+  .center .grid-team {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1500px;
+    margin: 2rem;
+  }
+  .center .grid-team > .card-wrap {
+    flex: 0 0 calc((100% - 4 * 2rem) / 5);
+    max-width: calc((100% - 4 * 2rem) / 5);
+  }
+}
+/*XL — Grand desktop (>= 1200px)*/
+@media (min-width: 1200px) {
+  .center .grid-team {
+    gap: 2rem;
+  }
+}
+
+/*# sourceMappingURL=script.css.map */
